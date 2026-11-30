@@ -27,4 +27,13 @@ public class Pozycja {
     String getPozycja(){
         return "Obecna pozycja x: " + String.valueOf(this.getX()) + ", y: " + String.valueOf(this.getY());
     }
-}
+
+    void przemiesc(double dt, double V, Pozycja cel){
+        double przesuniecieX = this.getX() - cel.getX();
+        double przesuniecieY = this.getY() - cel.getY();
+        double odleglosc = Math.sqrt(przesuniecieX*przesuniecieX + przesuniecieY*przesuniecieY);
+        double dX = V * dt * przesuniecieX /odleglosc;
+        double dY = V * dt * przesuniecieY /odleglosc;
+        this.aktualizujPozycje(dX, dY);
+        }
+    }
