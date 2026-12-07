@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <left>
+        <VBox prefWidth="280.0" BorderPane.alignment="CENTER">
+            <children>
+                <Accordion fx:id="menuAccordion">
+                    <panes>
+                        <!-- SEKCJA SAMOCHÓD -->
+                        <TitledPane text="Podróż">
+                            <content>
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <GridPane hgap="5.0" vgap="5.0">
+                                            <children>
+                                                <Label text="dt:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="dtTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="predkosc:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <TextField fx:id="predkoscTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                <Label text="Cel:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                <TextField fx:id="celTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                            </children>
+                                        </GridPane>
+                                        <HBox alignment="CENTER" spacing="10.0">
+                                            <children>
+                                                <Button fx:id="przemiescButton" text="Przemiesc" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <!-- SEKCJA SKRZYNIA BIEGÓW -->
+                        <TitledPane text="Skrzynia Biegów">
+                            <content>
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <GridPane hgap="5.0" vgap="5.0">
+                                            <children>
+                                                <Label text="Bieg:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="biegTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            </children>
+                                        </GridPane>
+                                        <HBox alignment="CENTER" spacing="10.0">
+                                            <children>
+                                                <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg" />
+                                                <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <!-- SEKCJA SILNIK -->
+                        <TitledPane text="Silnik">
+                            <content>
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <GridPane hgap="5.0" vgap="5.0">
+                                            <children>
+                                                <Label text="Obroty (RPM):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="obrotyTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            </children>
+                                        </GridPane>
+                                        <HBox alignment="CENTER" spacing="10.0">
+                                            <children>
+                                                <Button fx:id="dodajGazuButton" text="Dodaj gazu" />
+                                                <Button fx:id="ujmijGazuButton" text="Ujmij gazu" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <!-- SEKCJA SPRZĘGŁO -->
+                        <TitledPane text="Sprzęgło">
+                            <content>
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <GridPane hgap="5.0" vgap="5.0">
+                                            <children>
+                                                <Label text="Stan:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="stanSprzeglaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            </children>
+                                        </GridPane>
+                                        <HBox alignment="CENTER" spacing="10.0">
+                                            <children>
+                                                <Button fx:id="naciśnijSprzegloButton" text="Naciśnij" />
+                                                <Button fx:id="zwolnijSprzegloButton" text="Zwolnij" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                    </panes>
+                </Accordion>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <!-- Fioletowe tło mapy z wczytanym samochodem na pozycjach (X: 100, Y: 100) -->
+        <Pane fx:id="mapaPane" style="-fx-background-color: #8A2BE2;" BorderPane.alignment="CENTER">
+            <children>
+                <Label layoutX="14.0" layoutY="14.0" style="-fx-text-fill: white;" text="Mapa" />
+                <ImageView fx:id="samochodIcon" fitHeight="48.0" fitWidth="48.0" layoutX="100.0" layoutY="100.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@fura.png" />
+                    </image>
+                </ImageView>
+            </children>
+        </Pane>
+    </center>
+</BorderPane>
