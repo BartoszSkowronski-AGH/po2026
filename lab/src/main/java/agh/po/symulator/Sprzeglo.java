@@ -2,7 +2,7 @@ package agh.po.symulator;
 
 public class Sprzeglo extends Komponent{
 
-    boolean stanSprzegla;
+    public boolean stanSprzegla;
 
     public Sprzeglo(){
         stanSprzegla = false;

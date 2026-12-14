@@ -14,9 +14,24 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+<?import javafx.scene.control.ComboBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="agh.po.symulatorgui.SamochodController">
+        <top>
+            <HBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
+                <padding>
+                    <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                </padding>
+                <children>
+                    <Label text="Samochód:" />
+                    <ComboBox fx:id="samochodComboBox" prefWidth="200.0" />
+                    <Button fx:id="dodajNowyButton" text="Dodaj nowy" />
+                    <Button fx:id="usunButton" text="Usuń" />
+                </children>
+            </HBox>
+        </top>
     <left>
-        <VBox prefWidth="280.0" BorderPane.alignment="CENTER">
+        <VBox prefWidth="400.0" BorderPane.alignment="CENTER">
             <children>
                 <Accordion fx:id="menuAccordion">
                     <panes>
@@ -27,19 +42,32 @@
                                     <children>
                                         <GridPane hgap="5.0" vgap="5.0">
                                             <children>
-                                                <Label text="dt:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                                <TextField fx:id="dtTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="modelSTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                                                <Label text="predkosc:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                                <TextField fx:id="predkoscTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <TextField fx:id="wagaSTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                                                <Label text="Cel:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                                <TextField fx:id="celTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <Label text="Pozycja:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                <TextField fx:id="pozycjaSTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                                <Label text="Nr. rej:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                                <TextField fx:id="rejestracjaSTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                                <Label text="Predkosc:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                                <TextField fx:id="predkoscSTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                                <Label text="Stan:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                                <TextField fx:id="stanSTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+
                                             </children>
                                         </GridPane>
                                         <HBox alignment="CENTER" spacing="10.0">
                                             <children>
-                                                <Button fx:id="przemiescButton" text="Przemiesc" />
+                                                <Button fx:id="startButton" text="Włącz" GridPane.columnIndex="1" GridPane.rowIndex="4" onAction="#onStartButton"/>
+                                                <Button fx:id="offButton" text="Wyłącz" GridPane.columnIndex="3" GridPane.rowIndex="4" onAction="#onOffButton"/>
+
                                             </children>
                                         </HBox>
                                     </children>
@@ -54,14 +82,27 @@
                                     <children>
                                         <GridPane hgap="5.0" vgap="5.0">
                                             <children>
-                                                <Label text="Bieg:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                                <TextField fx:id="biegTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                <Label text="Nazwa:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="nazwaGTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <TextField fx:id="wagaGTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                <Label text="Bieg:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                <TextField fx:id="biegGTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                                <Label text="Cena:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                                <TextField fx:id="cenaGTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                                <Label text="L. biegow:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                                <TextField fx:id="lBiegowGTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
                                             </children>
                                         </GridPane>
                                         <HBox alignment="CENTER" spacing="10.0">
                                             <children>
-                                                <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg" />
-                                                <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg" />
+                                                <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg" onAction="#onZwiekszBieg"/>
+                                                <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg" onAction="#onZmniejszBieg"/>
                                             </children>
                                         </HBox>
                                     </children>
@@ -76,14 +117,27 @@
                                     <children>
                                         <GridPane hgap="5.0" vgap="5.0">
                                             <children>
-                                                <Label text="Obroty (RPM):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                                <TextField fx:id="obrotyTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                <Label text="Nazwa:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="nazwaETextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <TextField fx:id="wagaETextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                <Label text="Obroty:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                <TextField fx:id="rpmETextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                                <Label text="Cena:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                                <TextField fx:id="cenaETextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                                <Label text="Max obroty:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                                <TextField fx:id="maxrpmETextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
                                             </children>
                                         </GridPane>
                                         <HBox alignment="CENTER" spacing="10.0">
                                             <children>
-                                                <Button fx:id="dodajGazuButton" text="Dodaj gazu" />
-                                                <Button fx:id="ujmijGazuButton" text="Ujmij gazu" />
+                                                <Button fx:id="zwiekszRPMButton" text="Dodaj gazu" onAction="#onZwiekszRPM" />
+                                                <Button fx:id="zmniejszRPMButton" text="Ujmij gazu" onAction="#onZmniejszRPM"/>
                                             </children>
                                         </HBox>
                                     </children>
@@ -98,14 +152,23 @@
                                     <children>
                                         <GridPane hgap="5.0" vgap="5.0">
                                             <children>
-                                                <Label text="Stan:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                                <TextField fx:id="stanSprzeglaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                <Label text="Nazwa:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="nazwaCTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <TextField fx:id="wagaCTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                <Label text="Cena:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                                <TextField fx:id="cenaCTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                                <Label text="Stan:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                                <TextField fx:id="stanSprzeglaCTextField" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="1" />
                                             </children>
                                         </GridPane>
                                         <HBox alignment="CENTER" spacing="10.0">
                                             <children>
-                                                <Button fx:id="naciśnijSprzegloButton" text="Naciśnij" />
-                                                <Button fx:id="zwolnijSprzegloButton" text="Zwolnij" />
+                                                <Button fx:id="nacisnijSprzegloButton" text="Naciśnij" onAction="#onNacisnijC"/>
+                                                <Button fx:id="zwolnijSprzegloButton" text="Zwolnij" onAction="#onZwolnijC"/>
                                             </children>
                                         </HBox>
                                     </children>
