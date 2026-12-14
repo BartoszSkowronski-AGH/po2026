@@ -26,4 +26,37 @@ public class Samochod {
         this.skrzynia.aktualnePrzelozenie = 0;
     }
 
+    public void wcisnijSprzeglo() {
+        this.skrzynia.wcisnijSprzeglo();
+    }
+
+    public void zwolnijSprzeglo() {
+        this.skrzynia.zwolnijSprzeglo();
+    }
+
+    public boolean czySprzegloWcisniete() {
+        return this.skrzynia.getSprzeglo();
+    }
+
+    public String getModel() {
+        return this.model;
+    }
+
+    public int getWaga() {
+        return this.waga;
+    }
+
+    public String getRejestracja() {
+        return this.rejestracja;
+    }
+
+    public Silnik getSilnik() {
+        return this.silnik;
+    }
+
+    public SkrzyniaBiegow getSkrzynia() {
+        return this.skrzynia;
+    }
+
+
 }

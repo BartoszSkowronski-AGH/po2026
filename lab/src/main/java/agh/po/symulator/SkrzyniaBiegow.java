@@ -41,11 +41,35 @@ public class SkrzyniaBiegow extends Komponent {
         }
     }
 
-    int getAktualnePrzelozenie(){
+    public int getAktualnePrzelozenie(){
         return this.aktualnePrzelozenie;
     }
 
     public boolean getSprzeglo(){
         return this.sprzeglo.stanSprzegla;
+    }
+
+    public void wcisnijSprzeglo() {
+        this.sprzeglo.wcisnij();
+    }
+
+    public void zwolnijSprzeglo() {
+        this.sprzeglo.zwolnij();
+    }
+
+    public int getIloscBiegow() {
+        return this.iloscBiegow;
+    }
+
+    public String getModel() {
+        return this.model;
+    }
+
+    public float getCena() {
+        return this.cena;
+    }
+
+    public int getWaga() {
+        return this.waga;
     }
 }

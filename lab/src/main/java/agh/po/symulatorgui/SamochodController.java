@@ -90,15 +90,18 @@ public class SamochodController {
 
     public void onStartButton(ActionEvent actionEvent) {
         samochod.uruchom();
+        refresh();
     }
 
     public void onOffButton(ActionEvent actionEvent) {
         samochod.zatrzymaj();
+        refresh();
     }
 
     public void onZwiekszBieg(ActionEvent actionEvent) {
         try{
             skrzynia.zwiekszBieg();
+            refresh();
         }
         catch(Exception e){
             System.out.print("wyjatek");
@@ -108,6 +111,7 @@ public class SamochodController {
     public void onZmniejszBieg(ActionEvent actionEvent) {
         try{
             skrzynia.zmniejszBieg();
+            refresh();
         }
         catch(Exception e){
             System.out.print("wyjatek");
@@ -116,13 +120,46 @@ public class SamochodController {
 
     public void onZwiekszRPM(ActionEvent actionEvent) {
         silnik.zwiekszObroty();
+        refresh();
     }
 
     public void onZmniejszRPM(ActionEvent actionEvent) {
         silnik.zmniejszObroty();
+        refresh();
     }
 
     public void onNacisnijC(ActionEvent actionEvent) {
-        skrzynia.getSprzeglo();
+        skrzynia.wcisnijSprzeglo();
+        refresh();
     }
+
+    public void onZwolnijC(ActionEvent actionEvent) {
+        skrzynia.zwolnijSprzeglo();
+        refresh();
+    }
+
+    private void refresh() {
+        modelSTextField.setText(samochod.getModel());
+        wagaSTextField.setText(String.valueOf(samochod.getWaga()));
+        rejestracjaSTextField.setText(samochod.getRejestracja());
+
+        nazwaGTextField.setText(samochod.getSkrzynia().getModel());
+        wagaGTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
+        biegGTextField.setText(String.valueOf(samochod.getSkrzynia().getAktualnePrzelozenie()));
+        cenaGTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        lBiegowGTextField.setText(String.valueOf(samochod.getSkrzynia().getIloscBiegow()));
+
+        nazwaETextField.setText(samochod.getSilnik().getModel());
+        wagaETextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
+        rpmETextField.setText(String.valueOf(samochod.getSilnik().getObroty()));
+        cenaETextField.setText(String.valueOf(samochod.getSilnik().getCena()));
+        maxrpmETextField.setText(String.valueOf(samochod.getSilnik().getMaxObroty()));
+
+        if (samochod.czySprzegloWcisniete()) {
+            stanSprzeglaCTextField.setText("Wciśnięte");
+        } else {
+            stanSprzeglaCTextField.setText("Zwolnione");
+        }
+    }
+
 }

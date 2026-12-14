@@ -44,4 +44,24 @@ public class Silnik extends Komponent{
         }
     }
 
+    public int getObroty() {
+        return this.obroty;
+    }
+
+    public int getMaxObroty() {
+        return this.maxObroty;
+    }
+
+    public String getModel() {
+        return this.model;
+    }
+
+    public float getCena() {
+        return this.cena;
+    }
+
+    public int getWaga() {
+        return this.waga;
+    }
+
 }
